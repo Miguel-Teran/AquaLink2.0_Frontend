@@ -1,7 +1,6 @@
+/* Contenedor principal */
 .container {
   padding: 20px;
-  max-width: 1000px;
-  margin: 0 auto;
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -9,25 +8,48 @@
   min-height: 100vh;
 }
 
+/* LA CLAVE: Esto obliga a que el formulario y mapa se pongan de lado */
+.layout-superior {
+  display: flex !important;
+  flex-direction: row !important; /* Fuerza la fila */
+  gap: 20px;
+  width: 100%;
+  align-items: stretch; /* Misma altura para ambos */
+}
+
+/* La tarjeta del formulario */
 .form-card {
+  flex: 1 !important; /* Ocupa el 40% */
   border-top: 4px solid #3f51b5;
 }
 
+/* La tarjeta del mapa */
+.map-card {
+  flex: 1.5 !important; /* Ocupa el 60% */
+  display: flex;
+  flex-direction: column;
+  padding: 0 !important; /* Mapa hasta los bordes */
+  border-top: 4px solid #2e7d32;
+}
+
+/* El mapa DEBE tener altura fija o no se verá */
+#map-aqualink {
+  width: 100%;
+  height: 450px !important; /* Si pones % no se ve */
+  min-height: 450px;
+  background-color: #eee; /* Color de carga */
+}
+
+/* Estilos de tus inputs */
 .report-form {
   display: flex;
   flex-direction: column;
-  padding-top: 15px;
+  gap: 10px;
 }
 
 .form-row {
   display: flex;
   gap: 15px;
-  flex-wrap: wrap;
-}
-
-.form-row mat-form-field {
-  flex: 1;
-  min-width: 200px;
 }
 
 .full-width {
@@ -38,26 +60,17 @@
   display: flex;
   justify-content: flex-end;
   gap: 10px;
-  margin-top: 10px;
+  margin-top: 15px;
 }
 
+/* Tabla */
 .table-card {
-  padding: 0;
-  overflow: hidden;
-}
-
-mat-table {
   width: 100%;
-  background: white;
 }
 
-.mat-column-Fecha {
-  flex: 0 0 180px;
-}
-
-/* Estilo para las filas al pasar el mouse */
-mat-row:hover {
-  background-color: #f0f2ff;
-  cursor: pointer;
-  transition: background 0.2s;
+/* Responsividad: Si la pantalla es pequeña, se ponen uno abajo del otro */
+@media (max-width: 800px) {
+  .layout-superior {
+    flex-direction: column !important;
+  }
 }
