@@ -56,20 +56,20 @@ export class reporte implements OnInit, AfterViewInit {
   displayedColumns: string[] = ['Descripcion', 'Fecha', 'Latitud', 'Longitud', 'Usuario']
   isEditing = false;
 
-  // --- LÓGICA DEL MAPA ---
+  // --- logica del mapa ---
   ngAfterViewInit(): void {
     this.initMap();
   }
 
   private initMap(): void {
-    // Inicializar el mapa en coordenadas de ejemplo (puedes cambiarlas)
+    // Donde quiero centrar el mapa
     this.map = L.map('map-aqualink').setView([19.4326, -99.1332], 13);
 
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution: '© OpenStreetMap contributors'
     }).addTo(this.map);
 
-    // Evento de clic: Captura coordenadas y las pone en el formulario
+    // Evento del clic
     this.map.on('click', (e: L.LeafletMouseEvent) => {
       this.newReporte.rep_Lat = e.latlng.lat;
       this.newReporte.rep_Lon = e.latlng.lng;
@@ -80,16 +80,16 @@ export class reporte implements OnInit, AfterViewInit {
       });
       L.marker([e.latlng.lat, e.latlng.lng]).addTo(this.map);
       
-      this.cd.detectChanges(); // Forzar a Angular a ver el cambio en los inputs
+      this.cd.detectChanges(); 
     });
 
-    // Ajustar tamaño por si el layout flex tardó en renderizar
+
     setTimeout(() => {
       this.map.invalidateSize();
     }, 500);
   }
 
-  // --- TUS FUNCIONES ORIGINALES ---
+  // Lo del Mike
   ngOnInit(): void {
     this.ObtenerTodo();
   }

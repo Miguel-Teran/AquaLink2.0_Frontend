@@ -8,39 +8,37 @@
   min-height: 100vh;
 }
 
-/* LA CLAVE: Esto obliga a que el formulario y mapa se pongan de lado */
 .layout-superior {
   display: flex !important;
-  flex-direction: row !important; /* Fuerza la fila */
+  flex-direction: row !important; 
   gap: 20px;
   width: 100%;
-  align-items: stretch; /* Misma altura para ambos */
+  align-items: stretch; 
 }
 
 /* La tarjeta del formulario */
 .form-card {
-  flex: 1 !important; /* Ocupa el 40% */
+  flex: 1 !important;
   border-top: 4px solid #3f51b5;
 }
 
 /* La tarjeta del mapa */
 .map-card {
-  flex: 1.5 !important; /* Ocupa el 60% */
+  flex: 1.5 !important; 
   display: flex;
   flex-direction: column;
-  padding: 0 !important; /* Mapa hasta los bordes */
+  padding: 0 !important; 
   border-top: 4px solid #2e7d32;
 }
 
-/* El mapa DEBE tener altura fija o no se verá */
+/* la altura del mapa*/
 #map-aqualink {
   width: 100%;
-  height: 450px !important; /* Si pones % no se ve */
+  height: 450px !important; 
   min-height: 450px;
-  background-color: #eee; /* Color de carga */
+  background-color: #eee; 
 }
 
-/* Estilos de tus inputs */
 .report-form {
   display: flex;
   flex-direction: column;
@@ -63,12 +61,10 @@
   margin-top: 15px;
 }
 
-/* Tabla */
 .table-card {
   width: 100%;
 }
 
-/* Responsividad: Si la pantalla es pequeña, se ponen uno abajo del otro */
 @media (max-width: 800px) {
   .layout-superior {
     flex-direction: column !important;
