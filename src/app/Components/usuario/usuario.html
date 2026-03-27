@@ -7,30 +7,37 @@
     </mat-card-header>
 
     <mat-card-content class="mt-3">
-      <form class="row">
+      <form class="row" #userForm="ngForm">
+
         <mat-form-field class="col-md-4" appearance="outline">
           <mat-label>Id Nuevo</mat-label>
-          <input matInput [(ngModel)]="newUsuario.usu_Id" name="id" type="number">
+          <input matInput [(ngModel)]="newUsuario.Usu_Id" name="id" type="number">
         </mat-form-field>
 
         <mat-form-field class="col-md-4" appearance="outline">
           <mat-label>Nombre Completo</mat-label>
-          <input matInput [(ngModel)]="newUsuario.usu_Nombre" name="nombre" placeholder="Ej. Juan Pérez">
+          <input matInput [(ngModel)]="newUsuario.Usu_Nombre" name="nombre" placeholder="Ej. Juan Pérez">
         </mat-form-field>
 
         <mat-form-field class="col-md-4" appearance="outline">
           <mat-label>Correo Electrónico</mat-label>
-          <input matInput [(ngModel)]="newUsuario.usu_Correo" name="correo" type="email" placeholder="juan@aqualink.com">
+          <input matInput [(ngModel)]="newUsuario.Usu_Correo" name="correo" type="email" required #emailField ="ngModel">
+          <mat-error *ngIf="emailField.invalid">El correo es obligatorio</mat-error>
         </mat-form-field>
 
         <mat-form-field class="col-md-2" appearance="outline">
           <mat-label>Teléfono</mat-label>
-          <input matInput [(ngModel)]="newUsuario.usu_Telefono" name="telefono" placeholder="12345678">
+          <input matInput [(ngModel)]="newUsuario.Usu_Telefono" name="telefono" placeholder="12345678">
+        </mat-form-field>
+
+        <mat-form-field class="col-md-2" appearance="outline" *ngIf="!isEditing">
+          <mat-label>Contraseña</mat-label>
+          <input matInput [(ngModel)]="newUsuario.Usu_Password" name="password" type="password" required>
         </mat-form-field>
 
         <mat-form-field class="col-md-2" appearance="outline">
-          <mat-label>Seleccionar Rol</mat-label>
-          <mat-select [(ngModel)]="newUsuario.usu_IdRol" name="idRol">
+          <mat-label>Rol</mat-label>
+          <mat-select [(ngModel)]="newUsuario.Usu_IdRol" name="idRol">
             <mat-option *ngFor="let rol of roles" [value]="rol.id">
               {{rol.nombre}}
             </mat-option>
@@ -41,8 +48,9 @@
 
     <mat-card-actions align="end" class="p-3">
       <button mat-button color="warn" (click)="reserForm()" *ngIf="isEditing">Cancelar</button>
-      <button mat-raised-button color="primary" (click)="guardarUsuario()">
-        <mat-icon *ngIf="!isEditing">add</mat-icon>
+
+      <button mat-raised-button color="primary" (click)="guardarUsuario()" [disabled]="userForm.invalid">
+        <mat-icon> {{ isEditing ? 'save':'add'}} </mat-icon>
         {{ isEditing ? 'Actualizar' : 'Guardar Usuario' }}
       </button>
     </mat-card-actions>

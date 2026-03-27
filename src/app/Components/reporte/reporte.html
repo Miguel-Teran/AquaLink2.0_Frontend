@@ -1,6 +1,24 @@
 <div class="container">
+<<<<<<< Updated upstream
   
   <div class="layout-superior">
+=======
+
+  <mat-toolbar color="primary">
+    <span>AquaLink</span>
+    <span class="spacer"></span>
+    <button mat-button routerLink="/reportes">Reportes</button>
+    <button mat-button routerLink="/login">Cerrar Sesión</button>
+  </mat-toolbar>
+  <style>
+    .spacer {flex:1 1 auto;}
+  </style>
+  <!-- Tarjeta del Formulario -->
+  <mat-card class="form-card">
+    <mat-card-header>
+      <mat-card-title>{{ isEditing ? 'Editar Reporte' : 'Nuevo Reporte' }}</mat-card-title>
+    </mat-card-header>
+>>>>>>> Stashed changes
     
     <mat-card class="form-card">
       <mat-card-header>

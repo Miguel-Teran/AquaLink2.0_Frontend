@@ -36,14 +36,21 @@ interface Rol {
 })
 
 export class usuario implements OnInit{
+
+  credenciales = {
+      Usu_Correo: '',
+      Usu_Password: ''
+    };
+
   usurios: Usuario[] = [];
 
   newUsuario: Usuario = {
-    usu_Id: 0,
-    usu_Nombre: '',
-    usu_Correo : '',
-    usu_Telefono : '',
-    usu_IdRol : 0
+    Usu_Id: 0,
+    Usu_Nombre: '',
+    Usu_Correo : '',
+    Usu_Telefono : '',
+    Usu_IdRol : 0,
+    Usu_Password: ''
   };
 
   roles: Rol[] = [
@@ -53,7 +60,7 @@ export class usuario implements OnInit{
 
   constructor(private usuarioService: UsuarioService, private cd: ChangeDetectorRef){}
   
-  displayedColumns: string[] = ['nombre', 'correo', 'telefono', 'rol'];
+  displayedColumns: string[] = ['nombre', 'correo', 'telefono', 'rol', 'acciones'];
   
   isEditing = false;
 
@@ -64,7 +71,7 @@ export class usuario implements OnInit{
 
   reserForm() {
     this.newUsuario = {
-      usu_Id: 0,usu_Nombre: '',usu_Correo : '',usu_Telefono : '',usu_IdRol : 0}
+      Usu_Id: 0,Usu_Nombre: '',Usu_Correo : '',Usu_Telefono : '',Usu_IdRol : 0, Usu_Password:''}
     this.isEditing = false;
     this.obtenerTodo();
   }
@@ -107,12 +114,31 @@ export class usuario implements OnInit{
     .subscribe(() => {
       this.obtenerTodo();
       this.newUsuario = {
-        usu_Id: 0,usu_Nombre: '',usu_Correo : '',usu_Telefono : '',usu_IdRol : 0}
-    });
+        Usu_Id: 0,Usu_Nombre: '',Usu_Correo : '',Usu_Telefono : '',Usu_IdRol : 0, Usu_Password:''}    });
   }
 
   deleteUsuario (id: number) {
     this.usuarioService.deleteUsuario(id)
     .subscribe(() => this.obtenerTodo());
+  }
+
+  login() {
+
+    if (!this.credenciales.Usu_Correo || !this.credenciales.Usu_Password) {
+      alert('Campos faltantes');
+      return;
+    }
+
+    this.usuarioService.login(this.credenciales)
+      .subscribe ({next: (res) => {
+        console.log('Login exitoso', res);
+        alert('Bienvenido de nuevo, ${res.Usu_Nombre}');
+      },
+      error: (err) => {
+        console.log('Error de acceso', err)
+        alert('Usuario o contraseña incorrectas')
+      }
+    });
+    
   }
 }

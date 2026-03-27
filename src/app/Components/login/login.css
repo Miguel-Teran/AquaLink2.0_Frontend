@@ -1,0 +1,35 @@
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  /* Ruta a tu imagen en assets */
+  background-image: url('../../assets/LOGO.png'); 
+  background-size: cover;
+  background-position: center;
+  position: relative; /* Necesario para el filtro */
+}
+
+/* Filtro oscuro para que el formulario resalte */
+.login-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5); /* Negro con 50% de transparencia */
+  z-index: 1;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  background-color: white;
+  z-index: 2; /* Para que la tarjeta esté sobre el filtro */
+}
+
+/* ... resto de tus estilos (.full-width, mat-card-title) */

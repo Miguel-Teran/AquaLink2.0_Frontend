@@ -11,6 +11,8 @@ import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSelectModule } from '@angular/material/select';
+import { MatToolbarModule } from '@angular/material/toolbar';
+import { RouterLink } from "@angular/router";
 
 // Los iconos
 delete (L.Icon.Default.prototype as any)._getIconUrl;
@@ -24,7 +26,7 @@ L.Icon.Default.mergeOptions({
   selector: 'app-reporte', 
   standalone: true,
   imports: [
-    CommonModule, 
+    CommonModule,
     FormsModule,
     MatTableModule,
     MatButtonModule,
@@ -32,8 +34,10 @@ L.Icon.Default.mergeOptions({
     MatCardModule,
     MatFormFieldModule,
     MatIconModule,
-    MatSelectModule
-  ],
+    MatSelectModule,
+    MatToolbarModule,
+    RouterLink
+],
   templateUrl: './reporte.html',
   styleUrls: ['./reporte.css']
 })

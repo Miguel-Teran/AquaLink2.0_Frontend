@@ -1,7 +1,8 @@
 export interface Usuario {
-    usu_Id: number;
-    usu_Nombre: string;
-    usu_Correo : string;
-    usu_Telefono : string;
-    usu_IdRol : number;
+    Usu_Id?: number;
+    Usu_Nombre?: string;
+    Usu_Correo?: string;
+    Usu_Telefono?: string;
+    Usu_IdRol?: number;
+    Usu_Password?: string;
 }
