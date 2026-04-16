@@ -1,0 +1,69 @@
+/* Reutilizamos el estilo de la tarjeta de cristal */
+.login-card {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-radius: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 40px 30px;
+  width: 90%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.vertical-form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 5px;
+}
+
+h1 {
+  color: white;
+  font-family: 'Georgia', serif;
+  margin-bottom: 20px;
+  font-weight: normal;
+}
+
+.logo {
+  width: 70px;
+  margin-bottom: 15px;
+}
+
+/* Estilos de Material forzados */
+::ng-deep .custom-input .mdc-text-field--outlined {
+  background-color: rgba(255, 255, 255, 0.4) !important;
+  border-radius: 15px !important;
+}
+
+::ng-deep .custom-input .mdc-notched-outline__leading,
+::ng-deep .custom-input .mdc-notched-outline__notch,
+::ng-deep .custom-input .mdc-notched-outline__trailing {
+  border-color: transparent !important;
+}
+
+.btn-login {
+  background-color: #005a8d !important;
+  color: white !important;
+  width: 100%;
+  border-radius: 30px !important;
+  padding: 22px !important;
+  font-size: 1.1rem;
+  margin-top: 15px;
+  text-transform: none;
+}
+
+.links {
+  margin-top: 20px;
+  color: #002d55;
+}
+
+.links a {
+  color: #005a8d;
+  font-weight: bold;
+  text-decoration: none;
+}

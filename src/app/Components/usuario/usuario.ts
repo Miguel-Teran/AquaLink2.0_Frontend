@@ -132,7 +132,7 @@ export class usuario implements OnInit{
     this.usuarioService.login(this.credenciales)
       .subscribe ({next: (res) => {
         console.log('Login exitoso', res);
-        alert('Bienvenido de nuevo, ${res.Usu_Nombre}');
+        alert(`Bienvenido de nuevo, ${res.Usu_Nombre}`);
       },
       error: (err) => {
         console.log('Error de acceso', err)

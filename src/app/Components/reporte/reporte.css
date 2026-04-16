@@ -4,69 +4,114 @@
   display: flex;
   flex-direction: column;
   gap: 20px;
-  background-color: #f5f7fa;
+  background: transparent; /* Importante para ver el body */
   min-height: 100vh;
 }
 
 .layout-superior {
-  display: flex !important;
-  flex-direction: row !important; 
+  display: grid !important;
+  grid-template-columns: 1fr 1.5fr; /* Esto les da proporciones fijas */
   gap: 20px;
   width: 100%;
-  align-items: stretch; 
 }
 
-/* La tarjeta del formulario */
+.form-card, .map-card, .table-card {
+  background: rgba(255, 255, 255, 0.25) !important; /* Blanco traslúcido */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 20px !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1) !important;
+  overflow: hidden; /* Para que el mapa no se salga de las esquinas redondeadas */
+}
+
 .form-card {
   flex: 1 !important;
-  border-top: 4px solid #3f51b5;
+  padding: 20px;
+  border-top: 4px solid #005a8d !important; /* Azul AquaLink */
 }
 
-/* La tarjeta del mapa */
 .map-card {
   flex: 1.5 !important; 
   display: flex;
   flex-direction: column;
   padding: 0 !important; 
-  border-top: 4px solid #2e7d32;
+  border-top: 4px solid #2e7d32 !important;
 }
 
-/* la altura del mapa*/
 #map-aqualink {
   width: 100%;
   height: 450px !important; 
   min-height: 450px;
-  background-color: #eee; 
+  background-color: rgba(238, 238, 238, 0.5); 
 }
 
-.report-form {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+::ng-deep .custom-input .mdc-text-field--outlined {
+  background-color: rgba(255, 255, 255, 0.4) !important;
+  border-radius: 12px !important;
 }
 
-.form-row {
-  display: flex;
-  gap: 15px;
-}
-
-.full-width {
-  width: 100%;
-}
-
-.actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-  margin-top: 15px;
+::ng-deep .custom-input .mdc-notched-outline__leading,
+::ng-deep .custom-input .mdc-notched-outline__notch,
+::ng-deep .custom-input .mdc-notched-outline__trailing {
+  border-color: rgba(0, 0, 0, 0.1) !important;
 }
 
 .table-card {
   width: 100%;
+  padding: 15px;
+}
+
+::ng-deep .mat-mdc-table {
+  background: transparent !important;
+}
+
+::ng-deep .mat-mdc-header-cell {
+  color: #002d55 !important;
+  font-weight: bold !important;
+  padding: 8px !important;
+  font-size: 13px;
 }
 
 @media (max-width: 800px) {
   .layout-superior {
     flex-direction: column !important;
   }
+  
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  background-image: url("/fondoaqua.png") !important; 
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* Ajuste para que los botones de la tabla no se encimen */
+.mat-column-Acciones {
+  flex: 0 0 100px !important; /* Ajusta el ancho según necesites */
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+
+/* Evitar que el texto de las celdas se desborde */
+.mat-mdc-cell {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 8px !important;
+}
+.table-card mat-form-field {
+  margin-bottom: 15px;
+  width: 100%;
 }

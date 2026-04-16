@@ -1,0 +1,32 @@
+body {
+  margin: 0;
+  background: linear-gradient(180deg, #59b7e3 0%, #0e5a8a 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Scrollbar personalizada para que no rompa la estética */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #0a2e46;
+  border-radius: 10px;
+}
+
+/* Aplicar a la clase del mat-card en el HTML */
+.shadow {
+    background: rgba(255, 255, 255, 0.1) !important;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white !important;
+}
+
+.mat-mdc-table {
+    background: rgba(255, 255, 255, 0.05) !important;
+}
+
+.mat-mdc-header-cell {
+    color: #a3d8f4 !important; /* El color azul claro que usas */
+}

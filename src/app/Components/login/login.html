@@ -1,27 +1,27 @@
 <div class="login-container">
-  <mat-card class="login-card">
-    <mat-card-header>
-      <mat-card-title>AquaLink - Inicio de Sesión</mat-card-title>
-    </mat-card-header>
+  <div class="login-card">
+    <img src="LOGO.png" alt="AquaLink Logo" class="logo">
+    
+    <h1>Iniciar Sesión</h1>
 
-    <mat-card-content>
-      <form (submit)="onLogin()" #loginForm="ngForm">
-        <mat-form-field appearance="outline" class="full-width">
-          <mat-label>Usuario</mat-label>
-          <input matInput [(ngModel)]="credenciales.Usu_Correo" name="Usu_Correo" required email #email="ngModel">
-          <mat-error *ngIf="email.errors?.['required']">El usuario es obligatorio</mat-error>
-          <mat-error *ngIf="email.errors?.['email']">Ingresa un correo válido</mat-error>
-        </mat-form-field>
+    <form #loginForm="ngForm" class="vertical-form">
+      
+      <mat-form-field appearance="outline" class="full-width custom-input">
+        <mat-label>Email o Nombre de Usuario</mat-label>
+        <input matInput [(ngModel)]="credenciales.Usu_Correo" name="Usu_Correo" required>
+      </mat-form-field>
 
-        <mat-form-field appearance="outline" class="full-width">
-          <mat-label>Contraseña</mat-label>
-          <input matInput type="password" [(ngModel)]="credenciales.Usu_Password" name="Usu_Password" required>
-        </mat-form-field>
+      <mat-form-field appearance="outline" class="full-width custom-input">
+        <mat-label>Contraseña</mat-label>
+        <input matInput type="password" [(ngModel)]="credenciales.Usu_Password" name="Usu_Password" required>
+      </mat-form-field>
 
-        <button mat-raised-button color="primary" type="submit" class="full-width" [disabled]="loginForm.invalid">
-          Ingresar
-        </button>
-      </form>
-    </mat-card-content>
-  </mat-card>
+      <button type="button" mat-raised-button class="btn-login" (click)="onLogin()">Iniciar Sesión</button>
+
+      <div class="links">
+        <p>¿No tienes una cuenta? <a routerLink="/registro" class="link-registro">Registrarme</a></p>
+        <a routerLink="/recuperar" class="forgot">¿Olvidaste tu contraseña?</a>
+      </div>
+    </form>
+  </div>
 </div>

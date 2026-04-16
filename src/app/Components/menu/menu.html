@@ -1,0 +1,31 @@
+<div class="menu-container">
+  <div class="welcome-header">
+    <h1>Bienvenido, {{ nombreUsuario }}</h1>
+    <p>¿Qué deseas hacer hoy en AquaLink?</p>
+  </div>
+
+  <div class="dashboard-grid">
+    <mat-card class="glass-card" (click)="navegar('/reporte')">
+      <mat-icon class="card-icon">location_on</mat-icon>
+      <mat-card-title>Mapa de Reportes</mat-card-title>
+      <mat-card-subtitle>Ver y crear reportes en el mapa</mat-card-subtitle>
+    </mat-card>
+
+    <mat-card class="glass-card" (click)="navegar('/mis-reportes')">
+      <mat-icon class="card-icon">assignment</mat-icon>
+      <mat-card-title>Mis Reportes</mat-card-title>
+      <mat-card-subtitle>Gestionar tus incidencias subidas</mat-card-subtitle>
+    </mat-card>
+
+    <mat-card class="glass-card" (click)="navegar('/usuarios')">
+      <mat-icon class="card-icon">people</mat-icon>
+      <mat-card-title>Usuarios</mat-card-title>
+      <mat-card-subtitle>Administrar personal del sistema</mat-card-subtitle>
+    </mat-card>
+
+    <mat-card class="glass-card exit-card" (click)="logout()">
+      <mat-icon class="card-icon">logout</mat-icon>
+      <mat-card-title>Cerrar Sesión</mat-card-title>
+    </mat-card>
+  </div>
+</div>

@@ -1,3 +1,4 @@
+import { Route } from '@angular/router';
 import { Component } from '@angular/core';
 
 @Component({
@@ -6,4 +7,4 @@ import { Component } from '@angular/core';
   templateUrl: './comentario.html',
   styleUrl: './comentario.css',
 })
-export class Comentario {}
+export class comentario {}

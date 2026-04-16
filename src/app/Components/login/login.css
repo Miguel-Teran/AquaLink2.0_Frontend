@@ -1,35 +1,120 @@
+/* Contenedor principal que centra la tarjeta en la pantalla */
 .login-container {
   display: flex;
+  width: 100%;
   justify-content: center;
   align-items: center;
-  height: 100vh;
-  /* Ruta a tu imagen en assets */
-  background-image: url('../../assets/LOGO.png'); 
+  min-height: 100vh;
+  background: transparent;
+}
+
+/* La tarjeta con efecto Glassmorphism */
+.login-card {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 40px;
+  width: 90%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column; /* LOS PONE UNO ARRIBA DE OTRO */
+  align-items: center;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+/* El formulario también debe ser una columna */
+.vertical-form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 10px; /* Espacio entre inputs */
+}
+
+.full-width {
+  width: 100%;
+}
+
+/* Estilo para el logo */
+.logo {
+  width: 80px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  color: #ffffff;
+  font-family: 'serif';
+  margin-bottom: 40px;
+  font-size: 2.5rem;
+}
+
+/* Ajustes para Angular Material (Forzar diseño del mockup) */
+::ng-deep .custom-input .mdc-text-field--outlined {
+  background-color: rgba(255, 255, 255, 0.4) !important;
+  border-radius: 15px !important;
+}
+
+::ng-deep .custom-input .mdc-floating-label {
+  color: #002d55 !important; /* El azul oscuro de tu diseño */
+  font-weight: 500;
+  margin-bottom: 8px; /* Separación */
+}
+
+/* Para que la etiqueta no se encime con el texto que escribes */
+::ng-deep .custom-input .mdc-text-field--outlined .mdc-floating-label--float-above {
+  transform: translateY(-35px) scale(0.85) !important; 
+}
+
+::ng-deep .custom-input .mdc-notched-outline__leading,
+::ng-deep .custom-input .mdc-notched-outline__notch,
+::ng-deep .custom-input .mdc-notched-outline__trailing {
+  border-color: transparent !important;
+}
+
+/* Botón Iniciar Sesión */
+.btn-login {
+  background-color: #005a8d !important;
+  color: white !important;
+  width: 100%;
+  border-radius: 30px !important;
+  padding: 25px !important;
+  font-size: 1.1rem;
+  margin-top: 25px;
+  text-transform: none;
+}
+
+/* Links */
+.links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 25px;
+  color: #002d55;
+  font-size: 0.9rem;
+  gap: 10px
+}
+
+.links a {
+  color: #005a8d;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh; /* Obliga al fondo a cubrir toda la pantalla */
+  
+  /* Prueba con la ruta absoluta */
+  background-image: url("/fondoaqua.png") !important; 
   background-size: cover;
   background-position: center;
-  position: relative; /* Necesario para el filtro */
+  background-repeat: no-repeat;
+  background-attachment: fixed; /* Esto hace que el fondo se quede quieto */
 }
 
-/* Filtro oscuro para que el formulario resalte */
-.login-container::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(0, 0, 0, 0.5); /* Negro con 50% de transparencia */
-  z-index: 1;
+.custom-input {
+  margin-bottom: 20px;
 }
-
-.login-card {
-  width: 100%;
-  max-width: 400px;
-  padding: 30px;
-  border-radius: 15px;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-  background-color: white;
-  z-index: 2; /* Para que la tarjeta esté sobre el filtro */
-}
-
-/* ... resto de tus estilos (.full-width, mat-card-title) */

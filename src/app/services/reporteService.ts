@@ -15,15 +15,15 @@ export class ReporteService {
     return this.http.get<Reporte[]>(this.apiUrl);
   }
 
-  InsetarReporte(reporte: Reporte){
+  InsertarReporte(reporte: Reporte){
     return this.http.post<Reporte>(this.apiUrl, reporte);
   }
 
   DeleteReporte(id: number){
-    return this.http.delete(`${this.apiUrl}/${id}`);
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
 
   ActualizarReporte(reporte: Reporte) {
-    return this.http.put<Reporte>(this.apiUrl, reporte);
+    return this.http.put<Reporte>(`${this.apiUrl}`, reporte);
   }
 }

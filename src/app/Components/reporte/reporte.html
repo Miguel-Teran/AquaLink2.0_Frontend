@@ -1,30 +1,31 @@
 <div class="container">
-<<<<<<< Updated upstream
-  
-  <div class="layout-superior">
-=======
-
   <mat-toolbar color="primary">
     <span>AquaLink</span>
     <span class="spacer"></span>
-    <button mat-button routerLink="/reportes">Reportes</button>
+    <button mat-button routerLink="/menu">Menu</button>
     <button mat-button routerLink="/login">Cerrar Sesión</button>
   </mat-toolbar>
+
   <style>
-    .spacer {flex:1 1 auto;}
+    .spacer { flex: 1 1 auto; }
+    .actions { display: flex; gap: 10px; align-items: center; margin-top: 15px; }
+    .full-width { width: 100%; }
+    .form-row { display: flex; gap: 10px; }
   </style>
-  <!-- Tarjeta del Formulario -->
-  <mat-card class="form-card">
-    <mat-card-header>
-      <mat-card-title>{{ isEditing ? 'Editar Reporte' : 'Nuevo Reporte' }}</mat-card-title>
-    </mat-card-header>
->>>>>>> Stashed changes
-    
+
+  <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Buscar reporte en la tabla...</mat-label>
+            <input matInput (keyup)="aplicarFiltro($event)" placeholder="Ej. Fuga de agua">
+            <mat-icon matSuffix>search</mat-icon>
+          </mat-form-field>
+
+  <div class="layout-superior">
+
     <mat-card class="form-card">
       <mat-card-header>
         <mat-card-title>{{ isEditing ? 'Editar Reporte' : 'Nuevo Reporte' }}</mat-card-title>
       </mat-card-header>
-      
+
       <mat-card-content>
         <form class="report-form">
           <mat-form-field appearance="outline" class="full-width">
@@ -50,15 +51,17 @@
           <mat-form-field appearance="outline" class="full-width">
             <mat-label>ID Usuario</mat-label>
             <input matInput type="number" [(ngModel)]="newReporte.rep_IdUsu" name="usuario">
-            <mat-icon matSuffix>person</mat-icon>
+            <mat-icon matSuffix>lock</mat-icon>
           </mat-form-field>
 
           <div class="actions">
-            <button mat-raised-button color="primary" (click)="isEditing ? guardarReporte() : InsertarReporte()">
-              <mat-icon>save</mat-icon>
-              {{ isEditing ? 'Actualizar' : 'Guardar' }}
+            <button mat-raised-button color="primary" (click)="guardarReporte()">
+              <mat-icon>{{ isEditing ? 'edit' : 'save' }}</mat-icon>
+              {{ isEditing ? 'Actualizar' : 'Crear' }}
             </button>
+            
             <button mat-button color="warn" (click)="reserForm()" *ngIf="isEditing">
+              <mat-icon>cancel</mat-icon>
               Cancelar
             </button>
           </div>
@@ -77,6 +80,7 @@
 
   <mat-card class="table-card">
     <mat-table [dataSource]="reportes" class="mat-elevation-z8">
+      
       <ng-container matColumnDef="Descripcion">
         <mat-header-cell *matHeaderCellDef> Descripcion </mat-header-cell>
         <mat-cell *matCellDef="let element"> {{element.rep_Descripcion}} </mat-cell>
@@ -84,7 +88,7 @@
 
       <ng-container matColumnDef="Fecha">
         <mat-header-cell *matHeaderCellDef> Fecha </mat-header-cell>
-        <mat-cell *matCellDef="let element"> {{element.rep_Fecha | date:'short'}} </mat-cell>
+        <mat-cell *matCellDef="let element"> {{element.rep_Fecha | date:'shortDate'}} </mat-cell>
       </ng-container>
 
       <ng-container matColumnDef="Latitud">
@@ -102,8 +106,21 @@
         <mat-cell *matCellDef="let element"> {{element.rep_IdUsu}} </mat-cell>
       </ng-container>
 
+      <ng-container matColumnDef="Acciones">
+        <mat-header-cell *matHeaderCellDef> Acciones </mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          <button mat-icon-button color="primary" (click)="prepararEdicion(element)">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button color="warn" (click)="eliminarReporte(element.rep_Id)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </mat-cell>
+      </ng-container>
+
       <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
       <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
     </mat-table>
   </mat-card>
+  
 </div>

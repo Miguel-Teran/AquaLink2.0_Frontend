@@ -1,0 +1,31 @@
+<div class="login-container">
+  <div class="login-card">
+    <img src="assets/LOGO.png" alt="AquaLink Logo" class="logo">
+    
+    <h1>Crear Cuenta</h1>
+
+    <form (submit)="onRegistro()" #registroForm="ngForm" class="vertical-form">
+      
+      <mat-form-field appearance="outline" class="full-width custom-input">
+        <mat-label>Nombre Completo</mat-label>
+        <input matInput [(ngModel)]="nuevoUsuario.Nombre" name="Nombre" required>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width custom-input">
+        <mat-label>Correo Electrónico</mat-label>
+        <input matInput type="email" [(ngModel)]="nuevoUsuario.Email" name="Email" required>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width custom-input">
+        <mat-label>Contraseña</mat-label>
+        <input matInput type="password" [(ngModel)]="nuevoUsuario.Password" name="Password" required>
+      </mat-form-field>
+
+      <button mat-raised-button class="btn-login">Registrarme</button>
+
+      <div class="links">
+        <p>¿Ya tienes cuenta? <a routerLink="/login">Inicia Sesión</a></p>
+      </div>
+    </form>
+  </div>
+</div>

@@ -34,6 +34,6 @@ export class UsuarioService {
   }
 
   login(credenciales: Usuario): Observable<Usuario> {
-    return this.http.post(`${this.apiUrl}/login`, credenciales);
+    return this.http.post<Usuario>(`${this.apiUrl}/login`, credenciales);
   }
 }

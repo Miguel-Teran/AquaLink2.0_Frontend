@@ -29,26 +29,25 @@ export class login {
 
   constructor (private router: Router, private usuarioService: UsuarioService){}
 
-  onLogin() 
-  {
-    if (!this.credenciales.Usu_Correo || !this.credenciales.Usu_Password) {
-      alert('Por favor, llena ambos campos');
-      return;
-    }
-
+  onLogin() {
+    console.log('Intentando login con:', this.credenciales);
     this.usuarioService.login(this.credenciales as any).subscribe({
-      next: (res:any) => 
-        {
-          console.log('Usuario validado correctamente');
-      
-          localStorage.setItem('nombreUsuario', res.Usu_Nombre || '');
-      
-          this.router.navigate(['/reportes']);
-        },
-        error: (err) => {
-          console.error('Error en login:', err);
-          alert('Error: Usuario o contraseña incorrecta');
+      next: (res: any) => {
+        console.log('Respuesta completa del servidor:', res);
+        if (res && res.usu_Id) {
+          localStorage.setItem('usu_id', res.usu_Id.toString());
+        
+          localStorage.setItem('usu_nombre', res.usu_Nombre);
+          console.log('Login exitoso para:', res.usu_Nombre);
+          this.router.navigate(['/menu']);
+        } else {
+          console.error('Login exitoso pero sin ID de usuario en la respuesta');
         }
-      });
-    }
+      },
+      error: (err) => {
+        console.error('Detalle del error de red/servidor:', err);
+        alert('Usuario o contraseña incorrecta');
+      }
+    });
+  }
 }

@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Comentario } from '../Components/comentario/comentario';
+import { comentario } from '../Components/comentario/comentario';
 
 @Injectable({
   providedIn: 'root',
@@ -11,18 +11,18 @@ export class ComentarioService {
   constructor (private http:HttpClient) {}
 
   ObtenerTodo() {
-    return this.http.get<Comentario[]>(this.apiUrl);
+    return this.http.get<comentario[]>(this.apiUrl);
   }
   
-  InsertarComentario(comentario: Comentario){
-    return this.http.post<Comentario>(this.apiUrl, Comentario);
+  InsertarComentario(comentario: comentario){
+    return this.http.post<comentario>(this.apiUrl, comentario);
   }
 
   DeleteComentario(id: number){
     return this.http.delete(`${this.apiUrl}/${id}`);
   }
 
-  Actualizarcomentario(comentario: Comentario){
-    return this.http.put<Comentario>(this.apiUrl, Comentario);
+  Actualizarcomentario(comentario: comentario){
+    return this.http.put<comentario>(this.apiUrl, comentario);
   }
 }
