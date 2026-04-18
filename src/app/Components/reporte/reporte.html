@@ -11,16 +11,16 @@
     .actions { display: flex; gap: 10px; align-items: center; margin-top: 15px; }
     .full-width { width: 100%; }
     .form-row { display: flex; gap: 10px; }
+    #map-aqualink { height: 300px; width: 100%; border-radius: 8px; }
   </style>
 
-  <mat-form-field appearance="outline" class="full-width">
-            <mat-label>Buscar reporte en la tabla...</mat-label>
-            <input matInput (keyup)="aplicarFiltro($event)" placeholder="Ej. Fuga de agua">
-            <mat-icon matSuffix>search</mat-icon>
-          </mat-form-field>
+  <mat-form-field appearance="outline" class="full-width" style="margin-top: 20px;">
+    <mat-label>Buscar reporte en la tabla...</mat-label>
+    <input matInput (keyup)="aplicarFiltro($event)" placeholder="Ej. Fuga de agua">
+    <mat-icon matSuffix>search</mat-icon>
+  </mat-form-field>
 
   <div class="layout-superior">
-
     <mat-card class="form-card">
       <mat-card-header>
         <mat-card-title>{{ isEditing ? 'Editar Reporte' : 'Nuevo Reporte' }}</mat-card-title>
@@ -29,38 +29,40 @@
       <mat-card-content>
         <form class="report-form">
           <mat-form-field appearance="outline" class="full-width">
-            <mat-label>Descripcion</mat-label>
-            <input matInput type="text" [(ngModel)]="newReporte.rep_Descripcion" name="Descripcion">
+            <mat-label>Descripción</mat-label>
+            <input matInput type="text" [(ngModel)]="newReporte.Rep_Descripcion" name="Descripcion">
             <mat-icon matSuffix>book</mat-icon>
           </mat-form-field>
 
           <div class="form-row">
             <mat-form-field appearance="outline">
               <mat-label>Latitud</mat-label>
-              <input matInput type="number" [(ngModel)]="newReporte.rep_Lat" name="latitud">
+              <input matInput type="number" [(ngModel)]="newReporte.Rep_Lat" name="latitud" readonly>
               <mat-icon matSuffix>location_on</mat-icon>
             </mat-form-field>
 
             <mat-form-field appearance="outline">
               <mat-label>Longitud</mat-label>
-              <input matInput type="number" [(ngModel)]="newReporte.rep_Lon" name="longitud">
+              <input matInput type="number" [(ngModel)]="newReporte.Rep_Lon" name="longitud" readonly>
               <mat-icon matSuffix>map</mat-icon>
             </mat-form-field>
           </div>
 
           <mat-form-field appearance="outline" class="full-width">
             <mat-label>ID Usuario</mat-label>
-            <input matInput type="number" [(ngModel)]="newReporte.rep_IdUsu" name="usuario">
+            <input matInput type="number" [(ngModel)]="newReporte.Rep_IdUsu" name="usuario" readonly>
             <mat-icon matSuffix>lock</mat-icon>
           </mat-form-field>
 
           <div class="actions">
-            <button mat-raised-button color="primary" (click)="guardarReporte()">
+            <button mat-raised-button color="primary" 
+            (click)="guardarReporte()"
+            [disabled]= "!newReporte.Rep_Descripcion || newReporte.Rep_Lat === 0">
               <mat-icon>{{ isEditing ? 'edit' : 'save' }}</mat-icon>
               {{ isEditing ? 'Actualizar' : 'Crear' }}
             </button>
             
-            <button mat-button color="warn" (click)="reserForm()" *ngIf="isEditing">
+            <button mat-button color="warn" (click)="resetForm()" *ngIf="isEditing">
               <mat-icon>cancel</mat-icon>
               Cancelar
             </button>
@@ -69,41 +71,40 @@
       </mat-card-content>
     </mat-card>
 
-    <mat-card class="map-card">
+    <mat-card class="map-card" style="margin-top: 15px;">
       <div id="map-aqualink"></div>
-      <div class="map-info">
+      <div class="map-info" style="padding: 10px; text-align: center;">
         <small>Haz clic en el mapa para capturar coordenadas</small>
       </div>
     </mat-card>
-
   </div>
 
-  <mat-card class="table-card">
+  <mat-card class="table-card" style="margin-top: 20px;">
     <mat-table [dataSource]="reportes" class="mat-elevation-z8">
       
       <ng-container matColumnDef="Descripcion">
-        <mat-header-cell *matHeaderCellDef> Descripcion </mat-header-cell>
-        <mat-cell *matCellDef="let element"> {{element.rep_Descripcion}} </mat-cell>
+        <mat-header-cell *matHeaderCellDef> Descripción </mat-header-cell>
+        <mat-cell *matCellDef="let element"> {{element.Rep_Descripcion || element.rep_Descripcion}} </mat-cell>
       </ng-container>
 
       <ng-container matColumnDef="Fecha">
         <mat-header-cell *matHeaderCellDef> Fecha </mat-header-cell>
-        <mat-cell *matCellDef="let element"> {{element.rep_Fecha | date:'shortDate'}} </mat-cell>
+        <mat-cell *matCellDef="let element"> {{ (element.Rep_Fecha || element.rep_Fecha) | date:'shortDate' }} </mat-cell>
       </ng-container>
 
       <ng-container matColumnDef="Latitud">
         <mat-header-cell *matHeaderCellDef> Latitud </mat-header-cell>
-        <mat-cell *matCellDef="let element"> {{element.rep_Lat}} </mat-cell>
+        <mat-cell *matCellDef="let element"> {{element.Rep_Lat || element.rep_Lat}} </mat-cell>
       </ng-container>
 
       <ng-container matColumnDef="Longitud">
         <mat-header-cell *matHeaderCellDef> Longitud </mat-header-cell>
-        <mat-cell *matCellDef="let element"> {{element.rep_Lon}} </mat-cell>
+        <mat-cell *matCellDef="let element"> {{element.Rep_Lon || element.rep_Lon}} </mat-cell>
       </ng-container>
 
       <ng-container matColumnDef="Usuario">
-        <mat-header-cell *matHeaderCellDef> Usuario ID </mat-header-cell>
-        <mat-cell *matCellDef="let element"> {{element.rep_IdUsu}} </mat-cell>
+        <mat-header-cell *matHeaderCellDef> Usuario </mat-header-cell>
+        <mat-cell *matCellDef="let element"> {{element.Rep_IdUsu || element.rep_IdUsu}} </mat-cell>
       </ng-container>
 
       <ng-container matColumnDef="Acciones">
@@ -112,9 +113,9 @@
           <button mat-icon-button color="primary" (click)="prepararEdicion(element)">
             <mat-icon>edit</mat-icon>
           </button>
-          <button mat-icon-button color="warn" (click)="eliminarReporte(element.rep_Id)">
-            <mat-icon>delete</mat-icon>
-          </button>
+          <button mat-icon-button color="warn" (click)="eliminarReporte(element)">
+  <mat-icon>delete</mat-icon>
+</button>
         </mat-cell>
       </ng-container>
 
@@ -122,5 +123,4 @@
       <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
     </mat-table>
   </mat-card>
-  
 </div>

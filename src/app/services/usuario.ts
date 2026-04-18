@@ -33,6 +33,10 @@ export class UsuarioService {
     return this.http.put<Usuario>(this.apiUrl, usuario);
   }
 
+  registrar(usuario: any): Observable<any> {
+    return this.http.post(`${this.apiUrl}/Registrar`, usuario);
+  }
+
   login(credenciales: Usuario): Observable<Usuario> {
     return this.http.post<Usuario>(`${this.apiUrl}/login`, credenciales);
   }

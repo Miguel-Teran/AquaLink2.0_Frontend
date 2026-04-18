@@ -1,4 +1,3 @@
-/* Contenedor principal que centra la tarjeta en la pantalla */
 .login-container {
   display: flex;
   width: 100%;
@@ -8,7 +7,6 @@
   background: transparent;
 }
 
-/* La tarjeta con efecto Glassmorphism */
 .login-card {
   background: rgba(255, 255, 255, 0.25);
   backdrop-filter: blur(12px);
@@ -19,24 +17,22 @@
   width: 90%;
   max-width: 400px;
   display: flex;
-  flex-direction: column; /* LOS PONE UNO ARRIBA DE OTRO */
+  flex-direction: column; 
   align-items: center;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
 }
 
-/* El formulario también debe ser una columna */
 .vertical-form {
   display: flex;
   flex-direction: column;
   width: 100%;
-  gap: 10px; /* Espacio entre inputs */
+  gap: 10px; 
 }
 
 .full-width {
   width: 100%;
 }
 
-/* Estilo para el logo */
 .logo {
   width: 80px;
   margin-bottom: 20px;
@@ -49,19 +45,17 @@ h1 {
   font-size: 2.5rem;
 }
 
-/* Ajustes para Angular Material (Forzar diseño del mockup) */
 ::ng-deep .custom-input .mdc-text-field--outlined {
   background-color: rgba(255, 255, 255, 0.4) !important;
   border-radius: 15px !important;
 }
 
 ::ng-deep .custom-input .mdc-floating-label {
-  color: #002d55 !important; /* El azul oscuro de tu diseño */
+  color: #002d55 !important;
   font-weight: 500;
-  margin-bottom: 8px; /* Separación */
+  margin-bottom: 8px; 
 }
 
-/* Para que la etiqueta no se encime con el texto que escribes */
 ::ng-deep .custom-input .mdc-text-field--outlined .mdc-floating-label--float-above {
   transform: translateY(-35px) scale(0.85) !important; 
 }
@@ -72,7 +66,6 @@ h1 {
   border-color: transparent !important;
 }
 
-/* Botón Iniciar Sesión */
 .btn-login {
   background-color: #005a8d !important;
   color: white !important;
@@ -84,7 +77,6 @@ h1 {
   text-transform: none;
 }
 
-/* Links */
 .links {
   display: flex;
   flex-direction: column;
@@ -105,14 +97,13 @@ body {
   margin: 0;
   padding: 0;
   width: 100%;
-  min-height: 100vh; /* Obliga al fondo a cubrir toda la pantalla */
-  
-  /* Prueba con la ruta absoluta */
+  min-height: 100vh; 
+
   background-image: url("/fondoaqua.png") !important; 
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  background-attachment: fixed; /* Esto hace que el fondo se quede quieto */
+  background-attachment: fixed; 
 }
 
 .custom-input {

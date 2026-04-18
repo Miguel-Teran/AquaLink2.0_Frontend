@@ -25,36 +25,18 @@ L.Icon.Default.mergeOptions({
   selector: 'app-reporte', 
   standalone: true,
   imports: [
-    CommonModule,
-    FormsModule,
-    MatTableModule,
-    MatButtonModule,
-    MatInputModule,
-    MatCardModule,
-    MatFormFieldModule,
-    MatIconModule,
-    MatSelectModule,
-    MatToolbarModule,
-    RouterLink
+    CommonModule, FormsModule, MatTableModule, MatButtonModule,
+    MatInputModule, MatCardModule, MatFormFieldModule, MatIconModule,
+    MatSelectModule, MatToolbarModule, RouterLink
   ],
   templateUrl: './reporte.html',
   styleUrls: ['./reporte.css']
 })
-
 export class reporte implements OnInit, AfterViewInit {
-  private map: any;
+  private map!: L.Map;
 
   reportes = new MatTableDataSource<Reporte>([]);
-
-  newReporte: Reporte = {
-    rep_Id: 0,
-    rep_Descripcion: '',
-    rep_Fecha: new Date().toISOString().split('T')[0] as any,
-    rep_Lat: 0,
-    rep_Lon: 0,
-    rep_IdUsu: 0,
-  }
-
+  newReporte: Reporte = this.getEmptyReporte(); 
   displayedColumns: string[] = ['Descripcion', 'Fecha', 'Latitud', 'Longitud', 'Usuario', 'Acciones'];
   isEditing = false;
 
@@ -62,160 +44,189 @@ export class reporte implements OnInit, AfterViewInit {
 
   ngOnInit(): void {
     this.ObtenerTodo();
-    this.AsignarUsuario();
   }
 
   ngAfterViewInit(): void {
     this.initMap();
   }
 
-  private initMap(): void {
-    this.map = L.map('map-aqualink').setView([27.367, -109.933], 13);
+  private getEmptyReporte(): Reporte {
+  const idUsu = Number(localStorage.getItem('usu_id')) || 0;
+  return {
+    Rep_Id: 0,
+    Rep_Descripcion: '',
+    Rep_Fecha: new Date().toISOString().split(`T`) as any, 
+    Rep_Lat: 0,
+    Rep_Lon: 0,
+    Rep_IdUsu: idUsu
+  };
+}
 
+  private initMap(): void {
+    this.map = L.map('map-aqualink').setView([27.482, -109.930], 13);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '© OpenStreetMap contributors'
+      attribution: '© OpenStreetMap'
     }).addTo(this.map);
 
     this.map.on('click', (e: L.LeafletMouseEvent) => {
-      this.newReporte.rep_Lat = e.latlng.lat;
-      this.newReporte.rep_Lon = e.latlng.lng;
-      
-      this.map.eachLayer((layer: any) => {
-        if (layer instanceof L.Marker) this.map.removeLayer(layer);
-      });
+      this.newReporte.Rep_Lat = e.latlng.lat;
+      this.newReporte.Rep_Lon = e.latlng.lng;
+      this.limpiarMarcadoresTemporales();
       L.marker([e.latlng.lat, e.latlng.lng]).addTo(this.map);
-      
       this.cd.detectChanges(); 
     });
 
     setTimeout(() => { this.map.invalidateSize(); }, 500);
   }
 
+  private limpiarMarcadoresTemporales(): void {
+    this.map.eachLayer((layer: any) => {
+      if (layer instanceof L.Marker && !layer.getPopup()) {
+        this.map.removeLayer(layer);
+      }
+    });
+  }
+
   ObtenerTodo() {
     this.reporteService.ObtenerTodo().subscribe(res => {
-      this.reportes.data = res; // Asignamos los datos al DataSource
-      res.forEach(rep => {
-        L.marker([rep.rep_Lat, rep.rep_Lon])
-        .addTo(this.map)
-        .bindPopup(`<b>Fuga:</b> ${rep.rep_Descripcion}`);
+      console.log("¿Qué tiene el primer reporte adentro?", res); 
+    this.reportes.data = res;
+      if (res.length > 0) {
+      console.log("Estructura real del primer reporte:", Object.keys(res));
+    }
+      this.reportes.data = res;
+      this.map.eachLayer(l => { if(l instanceof L.Marker) this.map.removeLayer(l); });
+
+      res.forEach((rep: any) => {
+        const lat = rep.Rep_Lat || rep.rep_Lat;
+        const lon = rep.Rep_Lon || rep.rep_Lon;
+        const desc = rep.Rep_Descripcion || rep.rep_Descripcion;
+
+        if (lat && lon) {
+          L.marker([lat, lon])
+            .addTo(this.map)
+            .bindPopup(`<b>Fuga:</b> ${desc}`);
+        }
       });
       this.cd.detectChanges();
     });
   }
 
-  AsignarUsuario() {
-    const idGuardar = localStorage.getItem('usu_id');
-    if (idGuardar){
-      this.newReporte.rep_IdUsu = Number(idGuardar);
-    } else {
-      console.warn("Usuario no creado")
-    }
+  prepararEdicion(element: any) {
+    this.isEditing = true;
+    this.newReporte = {
+      Rep_Id: element.rep_Id || element.Rep_Id,
+      Rep_Descripcion: element.rep_Descripcion || element.Rep_Descripcion,
+      Rep_Lat: element.rep_Lat || element.Rep_Lat,
+      Rep_Lon: element.rep_Lon || element.Rep_Lon,
+      Rep_Fecha: element.rep_Fecha || element.Rep_Fecha,
+      Rep_IdUsu: element.rep_IdUsu || element.Rep_IdUsu
+    };
+    this.map.setView([this.newReporte.Rep_Lat, this.newReporte.Rep_Lon], 15);
   }
 
-  prepararEdicion(element: any) {
-  this.isEditing = true;
-  
-  // 1. Buscamos el ID en todas sus posibles formas (camelCase o PascalCase)
-  const idReal = element.rep_Id || element.Rep_Id || element.rep_id || element.Rep_id; 
-
-  console.log('ID real capturado:', idReal); // Debería salir un número, NO undefined
-
-  this.newReporte = {
-    ...element,
-    rep_Id: idReal // Forzamos que nuestro modelo tenga el ID correcto
-  };
-
-  // 2. Mover el mapa a la ubicación (usando la misma lógica de búsqueda de nombres)
-  const lat = element.rep_Lat || element.Rep_Lat || 0;
-  const lon = element.rep_Lon || element.Rep_Lon || 0;
-  
-  this.map.setView([lat, lon], 15);
-  
-  // Limpiar y poner marcador
-  this.map.eachLayer((layer: any) => {
-    if (layer instanceof L.Marker) this.map.removeLayer(layer);
-  });
-  L.marker([lat, lon]).addTo(this.map);
-}
-
-  reserForm() {
-    this.newReporte = { 
-      rep_Id: 0, 
-      rep_Descripcion: '', 
-      rep_Fecha: new Date().toISOString().split('T') as any,
-      rep_Lat: 0, 
-      rep_Lon: 0, 
-      rep_IdUsu: 0
-      };
-      this.isEditing = false;
-
-      this.map.eachLayer((layer: any) => {
-        if (layer instanceof L.Marker) {
-          this.map.removeLayer(layer);
-        }
-      });
-      this.ObtenerTodo();
-    }
+  resetForm() {
+    this.newReporte = this.getEmptyReporte();
+    this.isEditing = false;
+    this.limpiarMarcadoresTemporales();
+    this.ObtenerTodo();
+  }
 
   guardarReporte() {
-  // 1. Validación de ubicación
-  if (this.newReporte.rep_Lat === 0 || this.newReporte.rep_Lon === 0) {
-    alert('Seleccione una ubicación');
+    if (!this.newReporte.Rep_Descripcion.trim()) {
+    alert("Por favor, escribe una descripción de la fuga.");
     return;
   }
 
+  if (this.newReporte.Rep_Lat === 0 || this.newReporte.Rep_Lon === 0) {
+    alert("Debes seleccionar una ubicación en el mapa.");
+    return;
+  }
+  const fechaHoy = new Date().toISOString().substring(0, 10);
+
+  const reporteFinal = {
+    Rep_Id: this.isEditing ? this.newReporte.Rep_Id : 0,
+    Rep_Descripcion: this.newReporte.Rep_Descripcion,
+    Rep_Lat: this.newReporte.Rep_Lat,
+    Rep_Lon: this.newReporte.Rep_Lon,
+    Rep_IdUsu: this.newReporte.Rep_IdUsu,
+    Rep_Fecha: fechaHoy 
+  };
+
+  console.log("Objeto que sale hacia el servidor:", reporteFinal);
+
   if (this.isEditing) {
-    this.Actualizar(this.newReporte.rep_Id)
-  } else {
-    this.InsertarReporte()
-  }
-}
-
-  Actualizar(id: number) {
-    console.log(id)
-
-       this.reporteService.ActualizarReporte(this.newReporte).subscribe({
-      next: () => {
-        this.reserForm();
-        console.log('Actualizado correctamente');
-      },
-      error: (err) => console.log('Error al actualizar', err)
+    this.reporteService.ActualizarReporte(reporteFinal.Rep_Id, reporteFinal as any).subscribe({
+      next: () => this.resetForm(),
+      error: (err) => console.error('Error al actualizar:', err)
     });
-  }
-  
-  InsertarReporte() {
-    this.reporteService.InsertarReporte(this.newReporte).subscribe({
-      next: (res) => {
-        console.log('Reporte guardado:', res);
-        this.ObtenerTodo(); 
-        this.reserForm();  
+  } else {
+    this.reporteService.InsertarReporte(reporteFinal as any).subscribe({
+      next: () => {
+        console.log('Reporte guardado con éxito');
+        this.resetForm();
       },
       error: (err) => {
-        console.error('Error al guardar:', err);
-        alert('Hubo un error al guardar el reporte');
+        console.log("Cuerpo del error del servidor:", err.error);
       }
     });
   }
+}
 
-  eliminarReporte(id: number) {
+Actualizar(reporte: any) {
+  this.reporteService.ActualizarReporte(reporte.Rep_Id, reporte).subscribe({
+    next: () => {
+      this.resetForm();
+      console.log('Actualizado correctamente');
+    },
+    error: (err) => console.error('Error al actualizar', err)
+  });
+}
 
-    if ( id == 0){
-      console.error('Id del reporte no existente')
-      return;
+  InsertarReporte(reporte: any) {
+  const datosParaEnviar = {
+    ...reporte,
+    Rep_Fecha: reporte.Rep_Fecha 
+    ? new Date(reporte.Rep_Fecha).toISOString().split(`T`) 
+    : new Date().toISOString().split(`T`) 
+  };
+
+  console.log("Objeto real a enviar:", datosParaEnviar);
+
+  this.reporteService.InsertarReporte(datosParaEnviar).subscribe({
+    next: (res: any) => {
+      console.log('Reporte guardado con éxito');
+      this.resetForm();
+    },
+    error: (err) => {
+      console.error('Detalle de validación:', err.error.errors);
+      alert('Error de validación. Revisa la consola.');
     }
+  });
+}
 
-    if (confirm('¿Deseas eliminar este reporte de AquaLink?')) {
-      this.reporteService.DeleteReporte(id).subscribe({
-        next:() => {
-        this.ObtenerTodo();
-        console.log('Reporte eliminado')
-      },
-      error:(err) => console.error('Error al eliminar', err)
-    });
-    }
+eliminarReporte(element: any) {
+  const id = element.Rep_Id || element.rep_Id;
+  
+  console.log("ID numérico que se enviará:", id);
+
+  if (!id) {
+    console.error("No se pudo encontrar el ID en el objeto:", element);
+    return;
   }
 
-  aplicarFiltro(event: Event) {
+  if (confirm(`¿Deseas eliminar el reporte #${id}?`)) {
+    this.reporteService.DeleteReporte(id).subscribe({
+      next: () => {
+        console.log('¡Eliminado con éxito!');
+        this.ObtenerTodo(); 
+      },
+      error: (err) => console.error('Error al eliminar:', err)
+    });
+  }
+}
+
+aplicarFiltro(event: Event) {
     const filterValue = (event.target as HTMLInputElement).value;
     this.reportes.filter = filterValue.trim().toLowerCase();
   }

@@ -16,5 +16,6 @@ export const routes: Routes = [
   { path: 'menu', component: menu},
   { path: 'reporte', component: reporte },
   { path: 'comentario', component: comentario},
+  {path: 'registro', component: registro},
   { path:'', redirectTo:'login', pathMatch: 'full'}
 ];

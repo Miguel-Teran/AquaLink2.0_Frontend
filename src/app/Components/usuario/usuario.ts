@@ -105,8 +105,7 @@ export class usuario implements OnInit{
       console.log('Datos cargados en el componente', data);
       this.usurios = data;
       this.cd.detectChanges();
-    },
-  );
+    });
   }
 
   insertarUsuario() {
@@ -114,7 +113,9 @@ export class usuario implements OnInit{
     .subscribe(() => {
       this.obtenerTodo();
       this.newUsuario = {
-        Usu_Id: 0,Usu_Nombre: '',Usu_Correo : '',Usu_Telefono : '',Usu_IdRol : 0, Usu_Password:''}    });
+        Usu_Id: 0,Usu_Nombre: '',Usu_Correo : '',Usu_Telefono : '',Usu_IdRol : 0, Usu_Password:''}    
+      }
+    );
   }
 
   deleteUsuario (id: number) {

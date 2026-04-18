@@ -1,8 +1,8 @@
 export interface Reporte {
-    rep_Id: number;
-    rep_Descripcion: string,
-    rep_Fecha: Date;
-    rep_Lat: number;
-    rep_Lon: number;
-    rep_IdUsu: number;
+    Rep_Id: number;
+    Rep_Descripcion: string,
+    Rep_Fecha: string;
+    Rep_Lat: number;
+    Rep_Lon: number;
+    Rep_IdUsu: number;
 }

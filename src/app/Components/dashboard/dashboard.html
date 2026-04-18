@@ -1,0 +1,17 @@
+<div class="dashboard-grid">
+  <div class="card-menu">
+     <mat-icon>location_on</mat-icon>
+     <span>Mapa de Reportes</span>
+  </div>
+
+  <div class="card-menu" *ngIf="usuario?.Usu_IdRol === 1" routerLink="/usuarios">
+     <mat-icon>people</mat-icon>
+     <span>Usuarios</span>
+     <small>Administrar personal</small>
+  </div>
+
+  <div class="card-menu">
+     <mat-icon>assignment</mat-icon>
+     <span>Mis Reportes</span>
+  </div>
+</div>

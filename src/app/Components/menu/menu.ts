@@ -18,12 +18,15 @@ import { CommonModule } from "@angular/common";
 
 export class menu implements OnInit {
   nombreUsuario: string = '';
+  idRol: number=0;
 
   constructor(private router: Router) {}
 
   ngOnInit() {
-    // Recuperamos el nombre del localStorage
     this.nombreUsuario = localStorage.getItem('usu_nombre') || 'Usuario';
+
+    const rol = localStorage.getItem('usu_rol');
+  this.idRol = rol ? parseInt(rol) : 0;
   }
 
   navegar(ruta: string) {
@@ -31,7 +34,7 @@ export class menu implements OnInit {
   }
 
   logout() {
-    localStorage.clear(); // Limpiamos ID y Nombre
+    localStorage.clear(); 
     this.router.navigate(['/login']);
   }
 }

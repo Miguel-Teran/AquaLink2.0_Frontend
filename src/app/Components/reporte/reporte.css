@@ -1,34 +1,33 @@
-/* Contenedor principal */
 .container {
   padding: 20px;
   display: flex;
   flex-direction: column;
   gap: 20px;
-  background: transparent; /* Importante para ver el body */
+  background: transparent; 
   min-height: 100vh;
 }
 
 .layout-superior {
   display: grid !important;
-  grid-template-columns: 1fr 1.5fr; /* Esto les da proporciones fijas */
+  grid-template-columns: 1fr 1.5fr;
   gap: 20px;
   width: 100%;
 }
 
 .form-card, .map-card, .table-card {
-  background: rgba(255, 255, 255, 0.25) !important; /* Blanco traslúcido */
+  background: rgba(255, 255, 255, 0.25) !important;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-radius: 20px !important;
   border: 1px solid rgba(255, 255, 255, 0.3) !important;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1) !important;
-  overflow: hidden; /* Para que el mapa no se salga de las esquinas redondeadas */
+  overflow: hidden; 
 }
 
 .form-card {
   flex: 1 !important;
   padding: 20px;
-  border-top: 4px solid #005a8d !important; /* Azul AquaLink */
+  border-top: 4px solid #005a8d !important; 
 }
 
 .map-card {
@@ -96,15 +95,13 @@ body {
   background-attachment: fixed;
 }
 
-/* Ajuste para que los botones de la tabla no se encimen */
 .mat-column-Acciones {
-  flex: 0 0 100px !important; /* Ajusta el ancho según necesites */
+  flex: 0 0 100px !important; 
   display: flex;
   justify-content: center;
   gap: 5px;
 }
 
-/* Evitar que el texto de las celdas se desborde */
 .mat-mdc-cell {
   white-space: nowrap;
   overflow: hidden;

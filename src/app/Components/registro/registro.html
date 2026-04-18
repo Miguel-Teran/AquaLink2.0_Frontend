@@ -1,31 +1,39 @@
-<div class="login-container">
-  <div class="login-card">
-    <img src="assets/LOGO.png" alt="AquaLink Logo" class="logo">
+<div class="registro-container">
+  <mat-card class="registro-card">
     
-    <h1>Crear Cuenta</h1>
+    <img src="LOGO.png" alt="Logo" class="logo-registro">
 
-    <form (submit)="onRegistro()" #registroForm="ngForm" class="vertical-form">
+    <h2>Crear Cuenta</h2>
+
+    <form (ngSubmit)="onRegistrar()" style="width: 100%;">
       
-      <mat-form-field appearance="outline" class="full-width custom-input">
+      <mat-form-field appearance="outline">
         <mat-label>Nombre Completo</mat-label>
-        <input matInput [(ngModel)]="nuevoUsuario.Nombre" name="Nombre" required>
+        <input matInput [(ngModel)]="nuevoUsuario.Usu_Nombre" name="nombre" required>
+        <mat-icon matSuffix>person</mat-icon>
       </mat-form-field>
 
-      <mat-form-field appearance="outline" class="full-width custom-input">
+      <mat-form-field appearance="outline">
         <mat-label>Correo Electrónico</mat-label>
-        <input matInput type="email" [(ngModel)]="nuevoUsuario.Email" name="Email" required>
+        <input matInput type="email" [(ngModel)]="nuevoUsuario.Usu_Correo" name="correo" required>
+        <mat-icon matSuffix>email</mat-icon>
       </mat-form-field>
 
-      <mat-form-field appearance="outline" class="full-width custom-input">
+      <mat-form-field appearance="outline">
         <mat-label>Contraseña</mat-label>
-        <input matInput type="password" [(ngModel)]="nuevoUsuario.Password" name="Password" required>
+        <input matInput type="password" [(ngModel)]="nuevoUsuario.Usu_Password" name="password" required>
+        <mat-icon matSuffix>lock</mat-icon>
       </mat-form-field>
 
-      <button mat-raised-button class="btn-login">Registrarme</button>
+      <button mat-raised-button class="btn-registro" type="submit">
+        Registrarme
+      </button>
 
-      <div class="links">
-        <p>¿Ya tienes cuenta? <a routerLink="/login">Inicia Sesión</a></p>
+      <div class="footer-links">
+        <span>¿Ya tienes cuenta? </span>
+        <a routerLink="/login">Iniciar Sesión</a>
       </div>
+
     </form>
-  </div>
+  </mat-card>
 </div>

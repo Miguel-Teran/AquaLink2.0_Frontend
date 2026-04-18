@@ -11,6 +11,11 @@
       <mat-card-subtitle>Ver y crear reportes en el mapa</mat-card-subtitle>
     </mat-card>
 
+    <div class="card-menu" *ngIf="idRol === 1" routerLink="/usuarios">
+    <mat-icon>people</mat-icon>
+    <span>Usuarios</span>
+  </div>
+
     <mat-card class="glass-card" (click)="navegar('/mis-reportes')">
       <mat-icon class="card-icon">assignment</mat-icon>
       <mat-card-title>Mis Reportes</mat-card-title>

@@ -1,69 +1,68 @@
-/* Reutilizamos el estilo de la tarjeta de cristal */
-.login-card {
-  background: rgba(255, 255, 255, 0.25);
-  backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
-  border-radius: 25px;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  padding: 40px 30px;
-  width: 90%;
-  max-width: 400px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-  text-align: center;
+.registro-container {
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
 }
 
-.vertical-form {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  gap: 5px;
+.registro-card {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 30px;
+    width: 100%;
+    max-width: 450px; 
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
-h1 {
-  color: white;
-  font-family: 'Georgia', serif;
-  margin-bottom: 20px;
-  font-weight: normal;
+h2 {
+    color: white;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin-bottom: 25px;
+    font-weight: 600;
 }
 
-.logo {
-  width: 70px;
-  margin-bottom: 15px;
+mat-form-field {
+    width: 100%;
+    margin-bottom: 10px;
 }
 
-/* Estilos de Material forzados */
-::ng-deep .custom-input .mdc-text-field--outlined {
-  background-color: rgba(255, 255, 255, 0.4) !important;
-  border-radius: 15px !important;
+.btn-registro {
+    width: 100%;
+    padding: 25px !important; 
+    border-radius: 50px !important;
+    background-color: #005a8d !important;
+    color: white !important;
+    font-size: 1.1rem !important;
+    margin-top: 15px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
-::ng-deep .custom-input .mdc-notched-outline__leading,
-::ng-deep .custom-input .mdc-notched-outline__notch,
-::ng-deep .custom-input .mdc-notched-outline__trailing {
-  border-color: transparent !important;
+.footer-links {
+    color: white;
+    font-size: 0.9rem;
 }
 
-.btn-login {
-  background-color: #005a8d !important;
-  color: white !important;
-  width: 100%;
-  border-radius: 30px !important;
-  padding: 22px !important;
-  font-size: 1.1rem;
-  margin-top: 15px;
-  text-transform: none;
+.footer-links a {
+    color: #89f7fe;
+    text-decoration: none;
+    font-weight: bold;
 }
 
-.links {
-  margin-top: 20px;
-  color: #002d55;
+.footer-links a:hover {
+    text-decoration: underline;
 }
 
-.links a {
-  color: #005a8d;
-  font-weight: bold;
-  text-decoration: none;
+.logo-registro {
+    width: 100px;
+    margin-bottom: 10px;
 }
